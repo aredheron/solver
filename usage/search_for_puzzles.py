@@ -7,6 +7,7 @@ from tools.check_uniqueness import solution_uniqueness
 
 from itertools import combinations_with_replacement
 import json
+from tqdm import tqdm
 
 def search_for_puzzles(
     min_number: int,
@@ -25,11 +26,12 @@ def search_for_puzzles(
 
     solutions = {}
 
-    hands = combinations_with_replacement(range(min_number, max_number + 1), num_numbers)
+    hands = list(combinations_with_replacement(range(min_number, max_number + 1), num_numbers))
     num_hands = 0
 
-    for nums_int in hands:
+    for ind in tqdm(range(len(hands)), desc="Searching for puzzles", unit="candidates"):
         num_hands += 1
+        nums_int = hands[ind]
         nums = [Fraction(num, 1) for num in nums_int]
         solution = find_solution(nums, Fraction(target, 1), additive_memo, multiplicative_memo)
         if solution is not None:
